@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Binary Images</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070203; --panel:#120507; --panel2:#1a070b; --ink:#f6e9e9; --muted:#c08d92; --line:#4a1219;
+  --red:#ff2b3a; --red-hot:#ff5a3c; --red-deep:#8f0f1c; --glow:rgba(255,43,58,.55);
+  --code-bg:#050102; --code-ink:#ffd7d7; --code-muted:#9c5a60;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 500px at 50% -120px, rgba(255,43,58,.16), transparent 60%),
+    radial-gradient(700px 500px at 50% 115%, rgba(143,15,28,.14), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  line-height:1.5;
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
+  mix-blend-mode:overlay;
+}
+button{font:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:26px 16px 44px;position:relative;z-index:1}
+header{text-align:center;padding:8px 0 20px}
+.statusline{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.statusline .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red),0 0 16px var(--glow);vertical-align:1px;margin-right:6px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+h1{font-family:Orbitron,sans-serif;font-size:clamp(32px,7vw,46px);line-height:1;letter-spacing:.06em;margin:0 0 10px;font-weight:900;text-transform:uppercase;color:#fff;text-shadow:0 0 18px rgba(255,43,58,.65),0 0 42px rgba(255,43,58,.3)}
+.lede{font-size:14px;color:var(--muted);margin:0;letter-spacing:.04em}
+.lede strong{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 0 0 1px rgba(255,43,58,.06),0 12px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,120,120,.08)}
+.label{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#ff8f97;margin:0 0 10px}
+textarea{width:100%;border:1px solid var(--line);background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px;font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.6;word-break:break-all;resize:vertical;min-height:180px;box-shadow:inset 0 0 24px rgba(255,43,58,.05)}
+textarea::placeholder{color:var(--code-muted)}
+textarea:focus{outline:2px solid var(--red);outline-offset:1px;box-shadow:inset 0 0 24px rgba(255,43,58,.08),0 0 14px rgba(255,43,58,.25)}
+.runBtn{width:100%;border:1px solid #ff707a;background:linear-gradient(180deg,#e01e2e,#8f0f1c);color:#fff;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:17px;padding:16px;border-radius:10px;cursor:pointer;margin-top:12px;box-shadow:0 0 18px rgba(255,43,58,.45),0 0 44px rgba(255,43,58,.18),inset 0 1px 0 rgba(255,255,255,.25);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.runBtn:hover{box-shadow:0 0 24px rgba(255,43,58,.65),0 0 60px rgba(255,43,58,.25),inset 0 1px 0 rgba(255,255,255,.3)}
+.runBtn:active{transform:translateY(1px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.examples{margin-top:14px;justify-content:center}
+.examples span{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);width:100%;text-align:center}
+.btn{border:1px solid var(--line);background:#1d080d;color:var(--ink);padding:9px 14px;border-radius:999px;font-weight:600;cursor:pointer;font-size:13px;min-height:40px;letter-spacing:.03em}
+.btn:hover{border-color:var(--red);box-shadow:0 0 10px rgba(255,43,58,.3)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{cursor:default}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.note{background:#2a0d05;color:#ffb37a;border:1px solid #6b3410;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;display:none;margin-top:12px}
+.note.show{display:block}
+.roundWrap{text-align:center;padding-top:4px}
+.ring{position:relative;width:min(84vw,430px);aspect-ratio:1/1;margin:10px auto 16px}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 210deg,#3a3f45,#14161a 12%,#454b52 24%,#101216 38%,#3a3f45 52%,#0c0e11 66%,#484f57 80%,#14161a 92%,#3a3f45);
+  box-shadow:0 0 34px rgba(255,43,58,.5),0 0 90px rgba(255,43,58,.22),0 18px 44px rgba(0,0,0,.7),inset 0 2px 3px rgba(255,255,255,.25),inset 0 -6px 14px rgba(0,0,0,.8)}
+.ring::after{content:"";position:absolute;inset:10px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg, rgba(255,70,80,.85) 0deg 1.2deg, transparent 1.2deg 15deg);
+  -webkit-mask:radial-gradient(circle, transparent 58%, #000 59%, #000 66%, transparent 67%);
+  mask:radial-gradient(circle, transparent 58%, #000 59%, #000 66%, transparent 67%);
+  filter:drop-shadow(0 0 5px rgba(255,43,58,.8));opacity:.9}
+.bolt{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d7dde3,#596069 55%,#22262b);box-shadow:0 0 6px rgba(255,43,58,.35),inset 0 -1px 2px rgba(0,0,0,.7);z-index:3}
+.bolt.b1{top:4.5%;left:50%;transform:translateX(-50%)}
+.bolt.b2{bottom:4.5%;left:50%;transform:translateX(-50%)}
+.bolt.b3{left:4.5%;top:50%;transform:translateY(-50%)}
+.bolt.b4{right:4.5%;top:50%;transform:translateY(-50%)}
+.lamp{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red),0 0 22px var(--glow);z-index:3;animation:pulse 2.4s ease-in-out infinite}
+.lamp.l1{top:13%;left:13%}.lamp.l2{top:13%;right:13%;animation-delay:.6s}.lamp.l3{bottom:13%;left:13%;animation-delay:1.2s}.lamp.l4{bottom:13%;right:13%;animation-delay:1.8s}
+.round-window{position:absolute;inset:34px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,90,100,.75);background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(255,43,58,.55),inset 0 0 0 6px #0a0a0c,inset 0 0 34px rgba(0,0,0,.35);z-index:2}
+.round-window canvas{width:100%!important;height:100%;object-fit:contain;image-rendering:pixelated;background:#fff;display:block}
+.round-window .emptyMsg{color:#5c6b60;font-size:14px;font-weight:700;padding:24px;line-height:1.4}
+.mapping{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:13px;font-weight:600;color:var(--muted)}
+.mapping .sw{display:inline-block;width:14px;height:14px;border:1.5px solid #ff8f97;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.mapping .sw.black{background:#111}.mapping .sw.white{background:#fff}
+.stats{text-align:center;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}
+.stats b{color:#fff}
+.actions{justify-content:center;margin-top:14px}
+footer{color:var(--muted);font-size:12px;letter-spacing:.08em;text-align:center}
+@media (prefers-reduced-motion: reduce){
+  .statusline .dot,.lamp{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="statusline"><span><i class="dot"></i>System online</span><span>Display unit 01</span><span>Pixel core active</span></div>
+<h1>Binary Images</h1>
+<p class="lede">Paste binary. Click <strong>Run</strong>. See the exact pixels it prints.</p>
+</header>
+
+<div class="card">
+<p class="label">1 &nbsp;·&nbsp; Paste your binary here</p>
+<textarea id="binIn" spellcheck="false" placeholder="Paste 0s and 1s here…" aria-label="Binary input"></textarea>
+<div class="meta"><span id="bitCount">0 bits</span><button class="btn" onclick="clearAll()" style="min-height:32px;padding:5px 12px;font-size:13px">Clear</button></div>
+<p class="note" id="msg"></p>
+<button class="runBtn" onclick="runBinary()">▶ &nbsp;Run — Show Pixels</button>
+<div class="row examples">
+<span>Or try an example:</span>
+<button class="btn" onclick="loadExample('heart')">♥ Heart</button>
+<button class="btn" onclick="loadExample('smiley')">☺ Smiley</button>
+<button class="btn" onclick="loadExample('invader')">👾 Invader</button>
+<button class="btn" onclick="loadExample('star')">★ Star</button>
+</div>
+</div>
+
+<div class="card">
+<p class="label" style="text-align:center">2 &nbsp;·&nbsp; Your picture</p>
+<div class="roundWrap">
+<div class="ring">
+<span class="bolt b1"></span><span class="bolt b2"></span><span class="bolt b3"></span><span class="bolt b4"></span>
+<span class="lamp l1"></span><span class="lamp l2"></span><span class="lamp l3"></span><span class="lamp l4"></span>
+<div class="round-window" id="roundWindow" aria-label="Round window showing the picture from your binary">
+<canvas id="outCanvas" width="16" height="11" style="display:none"></canvas>
+<div class="emptyMsg" id="emptyMsg">Your pixels will appear here<br>after you click Run</div>
+</div>
+</div>
+<div class="mapping"><span><i class="sw white"></i>0 = white</span><span><i class="sw black"></i>1 = black</span><span>→ left to right, top to bottom</span></div>
+<p class="stats" id="stats"></p>
+<div class="row actions"><button class="btn" id="dlBtn" onclick="downloadPNG()" disabled style="opacity:.45">Download picture (PNG)</button></div>
+</div>
+</div>
+
+<footer>Everything runs in your browser — nothing is uploaded.</footer>
+</div>
+
+<script>
+var examples={
+heart:["0110011001100110","1111111111111111","1111111111111111","1111111111111111","0111111111111110","0011111111111100","0001111111111000","0000111111110000","0000011111100000","0000001111000000","0000000110000000"],
+smiley:["00111100","01000010","10100101","10000001","10100101","10011001","01000010","00111100"],
+invader:["00100000100","00010001000","00111111100","01101110110","11111111111","10111111101","10100000101","00011011000"],
+star:["0000100000","0001110000","0001110000","1111111111","0111111110","0011111100","0011111100","0110110110","1100010001","1000000001"]
+};
+function clean(s){ return s.replace(/[^01]/g,''); }
+function updateCount(){
+  var bits=clean(document.getElementById('binIn').value);
+  document.getElementById('bitCount').textContent=bits.length.toLocaleString()+' bits';
+}
+document.getElementById('binIn').addEventListener('input',updateCount);
+function showMsg(t){
+  var m=document.getElementById('msg');
+  if(!t){ m.className='note'; m.textContent=''; return; }
+  m.textContent=t; m.className='note show';
+}
+function loadExample(name){
+  document.getElementById('binIn').value=examples[name].join('\n');
+  updateCount();
+  runBinary();
+  document.getElementById('roundWindow').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function clearAll(){
+  document.getElementById('binIn').value='';
+  updateCount(); showMsg('');
+  document.getElementById('outCanvas').style.display='none';
+  document.getElementById('emptyMsg').style.display='block';
+  document.getElementById('stats').textContent='';
+  var dl=document.getElementById('dlBtn'); dl.disabled=true; dl.style.opacity='.45';
+  document.getElementById('binIn').focus();
+}
+function guessWidth(raw,bits){
+  var lines=raw.split('\n').map(function(l){return clean(l)}).filter(function(l){return l.length>0});
+  if(lines.length>1) return lines[0].length;
+  var n=bits.length;
+  var s=Math.round(Math.sqrt(n));
+  if(s*s===n) return s;
+  for(var d=s; d>=1; d--){ if(n%d===0) return d; }
+  return n;
+}
+function runBinary(){
+  var raw=document.getElementById('binIn').value;
+  var bits=clean(raw);
+  showMsg('');
+  if(!bits.length){
+    showMsg('Paste some 0s and 1s first, then click Run.');
+    return;
+  }
+  var junk=raw.replace(/[01\s]/g,'');
+  if(junk.length) showMsg(junk.length+' character'+(junk.length>1?'s were':' was')+' not 0 or 1 and '+(junk.length>1?'were':'was')+' ignored.');
+  var w=guessWidth(raw,bits);
+  if(w<1) w=1; if(w>bits.length) w=bits.length;
+  var h=Math.ceil(bits.length/w);
+  var canvas=document.getElementById('outCanvas');
+  canvas.width=w; canvas.height=h;
+  var ctx=canvas.getContext('2d');
+  var im=ctx.createImageData(w,h);
+  for(var p=0;p<w*h;p++){
+    var oi=p*4;
+    if(p>=bits.length){ im.data[oi]=255; im.data[oi+1]=255; im.data[oi+2]=255; im.data[oi+3]=0; continue; }
+    var v=bits[p]==='1'?0:255;
+    im.data[oi]=v; im.data[oi+1]=v; im.data[oi+2]=v; im.data[oi+3]=255;
+  }
+  ctx.putImageData(im,0,0);
+  canvas.style.display='block';
+  document.getElementById('emptyMsg').style.display='none';
+  document.getElementById('stats').innerHTML='<b>'+w+' × '+h+'</b> pixels &nbsp;·&nbsp; '+bits.length.toLocaleString()+' bits';
+  var dl=document.getElementById('dlBtn'); dl.disabled=false; dl.style.opacity='1';
+}
+function downloadPNG(){
+  var c=document.getElementById('outCanvas');
+  if(c.style.display==='none') return;
+  var scale=Math.max(1,Math.floor(480/Math.max(c.width,c.height)));
+  var big=document.createElement('canvas'); big.width=c.width*scale; big.height=c.height*scale;
+  var bx=big.getContext('2d'); bx.imageSmoothingEnabled=false; bx.drawImage(c,0,0,big.width,big.height);
+  big.toBlob(function(b){
+    var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='binary-image.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  },'image/png');
+}
+document.getElementById('binIn').value=examples.heart.join('\n');
+updateCount();
+runBinary();
+</script>
+</body>
+</html>
